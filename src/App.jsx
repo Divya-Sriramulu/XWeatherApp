@@ -1,13 +1,12 @@
-import { useState } from 'react'
-import './App.css'
+import { useState } from "react";
+import "./App.css";
 
 function App() {
-  
   const [city, setCity] = useState("");
   const [weatherData, setWeatherData] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  const API_KEY = "Your_API_KEY"; // Replace with your actual API key
+  const API_KEY = "Your_API_KEY"; // Replace with actual API key
 
   const fetchWeather = async () => {
     if (!city) return;
@@ -17,7 +16,7 @@ function App() {
 
     try {
       const response = await fetch(
-        `https://api.weatherapi.com/v1/current.json`
+        `https://api.weatherapi.com/v1/current.json?key=${API_KEY}&q=${city}`
       );
 
       if (!response.ok) {
@@ -26,9 +25,8 @@ function App() {
 
       const data = await response.json();
       setWeatherData(data);
-    } catch (error) {
-        console.error("Error fetching weather:", error);
-        alert("Failed to fetch weather data");
+    } catch {
+      alert("Failed to fetch weather data");
     } finally {
       setLoading(false);
     }
@@ -53,7 +51,7 @@ function App() {
       {loading && <p>Loading data…</p>}
 
       {/* Weather data cards */}
-      {weatherData && (
+      {!loading && weatherData && (
         <div className="weather-cards">
           <div className="weather-card">
             <h3>Temperature</h3>
@@ -80,4 +78,4 @@ function App() {
   );
 }
 
-export default App
+export default App;
