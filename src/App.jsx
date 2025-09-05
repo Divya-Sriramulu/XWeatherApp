@@ -6,7 +6,7 @@ function App() {
   const [weatherData, setWeatherData] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  const API_KEY = "Your_API_KEY"; // Replace with actual API key
+  const API_KEY = "a48de507f46048cf834151557250509"; // Replace with actual API key
 
   const fetchWeather = async () => {
     if (!city) return;
