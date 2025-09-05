@@ -48,7 +48,7 @@ function App() {
       </div>
 
       {/* Loading message */}
-      {loading && <p>Loading data…</p>}
+      {loading && <p>Loading data...</p>}
 
       {/* Weather data cards */}
       {!loading && weatherData && (
